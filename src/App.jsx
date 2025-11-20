@@ -29,6 +29,36 @@ function App() {
 
   );
 
+  const handleSegmentChange = (id, field, value) => {
+    setSegments(prev =>
+      prev.map(seg=>
+        seg.id === id
+        ? {...seg, [field]: field === "percent" ? Number(value) : value}
+        : seg
+      )
+    )
+  }
+
+  const handleAddSegment = () => {
+    if (segments.length >= 10) return;
+    const newId = segments.length
+      ? Math.max(...segments.map(s => s.id)) + 1
+      : 1;
+    setSegments(prev => [
+      ...prev,
+      {
+        id: newId,
+        label: `Option ${newId}`,
+        percent: 0,
+        color: COLORS[(newId - 1) % COLORS.length],
+      },
+    ]);
+  };
+
+  const handleRemoveSegment = (id) => {
+    setSegments(prev => prev.filter(s => s.id !== id));
+  };
+
   return (
     <>
       
