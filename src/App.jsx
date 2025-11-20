@@ -1,33 +1,28 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
 
+const COLORS = [
+  "ff6b6b",
+  "026670",
+  "4dcdc4",
+  "3399BB",
+  "002a54",
+  "ff6b81",
+  "10ac84",
+  "1dd1a1",
+  "576574",
+  "5f27cd",
+];
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [segments, setSegments] = useState([
+    {id: 1, label: "Option 1", percent: 50, color: COLORS[0]},
+    {id: 2, label: "Option 2", percent: 50, color: COLORS[1]}
+  ])
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      
     </>
   )
 }
