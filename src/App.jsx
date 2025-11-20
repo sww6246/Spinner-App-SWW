@@ -59,6 +59,15 @@ function App() {
     setSegments(prev => prev.filter(s => s.id !== id));
   };
 
+  const handleSpin = () => {
+  if (spinning) return;
+  if (!segments.length) return;
+  if (totalPercent !== 100) {
+    alert("Total percent must equal 100% before spinning.");
+    return;
+  }
+};
+
   return (
     <>
       
