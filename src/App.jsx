@@ -68,6 +68,18 @@ function App() {
   }
 };
 
+let startAngle = 0;
+    const angleInfo = [];
+    segments.forEach(seg => {
+      const p = Number(seg.percent) || 0;
+      if (p <= 0) return;
+      const sweep = (p / 100) * 360;
+      const endAngle = startAngle + sweep;
+      const midAngle = startAngle + sweep / 2;
+      angleInfo.push({ ...seg, midAngle });
+      startAngle = endAngle;
+    });
+
   return (
     <>
       
