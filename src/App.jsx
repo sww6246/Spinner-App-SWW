@@ -19,6 +19,15 @@ function App() {
     {id: 1, label: "Option 1", percent: 50, color: COLORS[0]},
     {id: 2, label: "Option 2", percent: 50, color: COLORS[1]}
   ])
+  const [rotation, setRotation] = useState(0);
+  const [spinning, setSpinning] = useState(false);
+  const [winner, setWinner] = useState(null);
+
+  const totalPercent = segments.reduce (
+    (sum, segment) => sum + (Number(segment.percent) || 0),
+    0
+
+  );
 
   return (
     <>
