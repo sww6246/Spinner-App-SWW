@@ -80,10 +80,48 @@ let startAngle = 0;
       startAngle = endAngle;
     });
 
+let cumulative = 0;
+    const ranges = angleInfo.map(info => {
+      const start = cumulative;
+      cumulative += info.percent;
+      return { ...info, start, end: cumulative };
+    });
+
+    const r = Math.random() * 100;
+    const chosen =
+      ranges.find(seg => r >= seg.start && r < seg.end) ||
+      ranges[ranges.length - 1];
+
+    const desiredAtTop = 90;
+    const finalRotation = 360 * 5 + (desiredAtTop - chosen.midAngle);
+
+    setSpinning(true);
+    setWinner(null);
+    setRotation(finalRotation);
+
+    setTimeout(() => {
+      setSpinning(false);
+      setWinner(chosen.label);
+    }, 3100);
+
+
   return (
-    <>
-      
-    </>
+    <div className="app">
+      <h1>React Spinner Picker</h1>
+      <div className="layout">
+        <Controls
+          segments={segments}
+          totalPercent={totalPercent}
+          spinning={spinning}
+          winner={winner}
+          onChangeSegment={handleSegmentChange}
+          onAddSegment={handleAddSegment}
+          onRemoveSegment={handleRemoveSegment}
+          onSpin={handleSpin}
+        />
+        <Spinner segments={segments} rotation={rotation} />
+      </div>
+    </div>
   )
 }
 
